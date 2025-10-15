@@ -1,0 +1,11 @@
+{
+  "session_id": "sess_123",
+  "context": {
+    "travel": {
+      "dates": { "start": "2025-10-08", "end": "2025-10-15" },
+      "depots": [{ "id": "BCN", "name": "Barcelona", "lat": 41.297, "lon": 2.083 }],
+      "quote": { "id": "q_abc123", "state": "held", "ttl_seconds": 900, "pay_by": "2025-10-01T10:15:00Z" }
+    }
+  },
+  "webhooks": ["QUOTE_HELD", "BOOKING_CONFIRMED"]
+}

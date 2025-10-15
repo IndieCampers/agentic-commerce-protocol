@@ -1,0 +1,27 @@
+{
+  "$comment": "Indie Campers vendor-specific overlay example (not part of core spec)",
+  "ic": {
+    "vehicle": {
+      "vin": "WF0FXXGAWF0000000",
+      "year": 2023,
+      "transmission": "manual",
+      "fuel_type": "diesel",
+      "odometer_km": 45000
+    },
+    "owner": {
+      "host_id": "host_789",
+      "host_name": "Indie Campers Fleet",
+      "response_time_minutes": 120
+    },
+    "extras": {
+      "wifi_included": false,
+      "solar_panel": true,
+      "bike_rack": true
+    },
+    "internal": {
+      "fleet_segment": "premium",
+      "maintenance_status": "green",
+      "last_service_date": "2025-09-15"
+    }
+  }
+}

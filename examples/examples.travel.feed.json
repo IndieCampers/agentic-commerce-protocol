@@ -1,0 +1,59 @@
+{
+  "id": "eu-active-bunk-4-manual-base|BCN|2025-10-08|2025-10-15",
+  "title": "Active Bunk 4 (Manual) — Barcelona",
+  "price": "631.40 EUR",
+  "availability": "in_stock",
+  "brand": "Weinsberg",
+  "rating": 4.5,
+  "rating_count": 1090,
+  "travel": {
+    "dates": { "start": "2025-10-08", "end": "2025-10-15" },
+    "stay_rules": { "min_nights": 2, "lead_time_days": 0 },
+    "depots": [
+      {
+        "id": "BCN",
+        "name": "Barcelona",
+        "lat": 41.297,
+        "lon": 2.083,
+        "hours": "08:00–20:00",
+        "after_hours": { "allowed": true, "fee": 99.9 }
+      }
+    ],
+    "availability_calendar": [
+      { "date": "2025-10-08", "depot_id": "BCN", "units": 3 }
+    ],
+    "one_way_matrix": [{ "from": "BCN", "to": "MAD", "allowed": true, "fee": 250 }],
+    "fee_lines": [{ "code": "prep", "amount": 119, "basis": "per_rental", "taxable": true, "when_applied": "quote" }],
+    "tax_lines": [{ "jurisdiction": "ES", "rate": 0.21, "included_in_price": false }],
+    "eligibility": { "min_age": 21, "license_years_min": 1, "license_country_whitelist": ["EEA", "US", "GB"] },
+    "insurance_options": [
+      { "tier": "basic", "price_basis": "per_day", "price": 0, "deductible": 2000 },
+      { "tier": "premium", "price_basis": "per_day", "price": 19.9, "deductible": 250 }
+    ],
+    "security_deposit": { "amount": 2000, "method": "card_hold", "release_policy": "3–10 business days" },
+    "mileage_policy": { "included_km_per_day": null, "overage_price_per_km": 0, "unit": "km" },
+    "policies": {
+      "fuel_policy": { "type": "full_to_full", "fee_if_not_full": 120 },
+      "cleaning_policy": { "conditions": "excessive dirt/smoking", "fee": 150 }
+    },
+    "addons": [{ "id": "bedding_kit", "title": "Bedding kit", "price": 25, "price_basis": "per_rental" }],
+    "pricing_context": {
+      "generated_at": "2025-10-01T10:00:00Z",
+      "expires_at": "2025-10-01T10:15:00Z",
+      "reprice_required_on": ["dates", "depot", "insurance_tier", "addons", "driver_age"]
+    },
+    "quote": {
+      "id": "q_abc123",
+      "state": "held",
+      "ttl_seconds": 900,
+      "pay_by": "2025-10-01T10:15:00Z",
+      "supported_payment_methods": ["card"]
+    },
+    "fulfillment_party": { "merchant_id": "indiecampers", "type": "owned" },
+    "terms_urls": { "merchant": "https://indiecampers.com/terms", "insurance": "https://indiecampers.com/insurance" },
+    "photos": [{ "url": "https://cdn.indiecampers.com/active-bunk-4/1.jpg", "role": "exterior" }],
+    "review_summary": { "average": 4.5, "count": 1090, "last_review_at": "2025-09-14" },
+    "capabilities": ["sleeps-4", "manual-gear", "inside-shower"],
+    "compliance": { "vat_included": false, "vat_country": "ES", "invoice_issuer": "Indie Campers SA" }
+  }
+}
