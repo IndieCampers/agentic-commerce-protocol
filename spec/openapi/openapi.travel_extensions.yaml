@@ -1,0 +1,51 @@
+openapi: 3.1.0
+info:
+  title: ACP Travel & Hospitality Extension
+  version: 1.0.0
+  description: >
+    Portable 'travel' namespace for time-bound, rules-heavy inventory.
+    Attaches to ACP checkout/session via allOf and x-namespace.
+x-acp-namespace: travel
+components:
+  schemas:
+    TravelRoot:
+      $ref: "../json-schema/schema.travel.feed.json#/$defs/travelRoot"
+
+    TravelContext:
+      type: object
+      properties:
+        travel:
+          $ref: "#/components/schemas/TravelRoot"
+      additionalProperties: true
+
+    CheckoutStateWithTravel:
+      allOf:
+        - $ref: "./openapi.agentic_checkout.yaml#/components/schemas/CheckoutState"
+        - type: object
+          properties:
+            context:
+              allOf:
+                - $ref: "./openapi.agentic_checkout.yaml#/components/schemas/CheckoutContext"
+                - $ref: "#/components/schemas/TravelContext"
+
+  callbacks:
+    TravelLifecycle:
+      '{$request.body#/webhook_base}':
+        post:
+          description: Travel lifecycle webhooks
+          requestBody:
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    event:
+                      type: string
+                      enum: [QUOTE_HELD, QUOTE_EXPIRED, BOOKING_CONFIRMED, BOOKING_CANCELLED]
+                    data:
+                      type: object
+          responses:
+            '200':
+              description: Acknowledge
+
+paths: {}
