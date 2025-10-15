@@ -1,0 +1,15 @@
+name: CI - Travel Extension
+on:
+  pull_request:
+  push:
+    branches: [ feat/travel-hospitality-extension-v1 ]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - run: pnpm install --frozen-lockfile=false
+      - run: pnpm run test:travel
