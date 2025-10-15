@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agenticcommerce.dev/schemas/travel/common.json",
+  "title": "ACP Travel Common Types",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "dates": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "string", "format": "date" },
+        "end": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+    "stay_rules": {
+      "type": "object",
+      "properties": {
+        "min_nights": { "type": "integer", "minimum": 1 },
+        "max_nights": { "type": "integer", "minimum": 1 },
+        "lead_time_days": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "availability_calendar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "depot_id", "units"],
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "depot_id": { "type": "string", "minLength": 1 },
+          "units": { "type": "integer", "minimum": 0 },
+          "blackout": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "hold_ttl_seconds": { "type": "integer", "minimum": 30, "maximum": 7200 },
+
+    "depots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "lat", "lon"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+          "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+          "hours": { "type": "string" },
+          "after_hours": {
+            "type": "object",
+            "properties": {
+              "allowed": { "type": "boolean" },
+              "fee": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "one_way_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "allowed"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "allowed": { "type": "boolean" },
+          "fee": { "type": "number", "minimum": 0 },
+          "constraints": { "type": "object", "additionalProperties": true }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "eligibility": {
+      "type": "object",
+      "properties": {
+        "min_age": { "type": "integer", "minimum": 16 },
+        "license_years_min": { "type": "integer", "minimum": 0 },
+        "license_country_whitelist": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2, "maxLength": 3 }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "insurance_options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tier", "price_basis", "price", "deductible"],
+        "properties": {
+          "tier": { "type": "string" },
+          "price_basis": { "type": "string", "enum": ["per_day", "per_rental"] },
+          "price": { "type": "number", "minimum": 0 },
+          "deductible": { "type": "number", "minimum": 0 },
+          "coverage": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "security_deposit": {
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "method": { "type": "string", "enum": ["card_hold", "cash", "bank_transfer"] },
+        "release_policy": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "fee_lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "amount", "basis", "taxable", "when_applied"],
+        "properties": {
+          "code": { "type": "string" },
+          "amount": { "type": "number", "minimum": 0 },
+          "basis": { "type": "string", "enum": ["per_day", "per_rental", "per_km"] },
+          "taxable": { "type": "boolean" },
+          "when_applied": { "type": "string", "enum": ["quote", "checkout", "posttrip"] }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "tax_lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["jurisdiction", "rate", "included_in_price"],
+        "properties": {
+          "jurisdiction": { "type": "string" },
+          "rate": { "type": "number", "minimum": 0, "maximum": 1 },
+          "included_in_price": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "mileage_policy": {
+      "type": "object",
+      "properties": {
+        "included_km_per_day": { "type": ["integer", "null"], "minimum": 0 },
+        "overage_price_per_km": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string", "enum": ["km", "mi"] }
+      },
+      "additionalProperties": false
+    },
+
+    "policies": {
+      "type": "object",
+      "properties": {
+        "fuel_policy": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string", "enum": ["full_to_full", "prepay", "return_level"] },
+            "fee_if_not_full": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "cleaning_policy": {
+          "type": "object",
+          "properties": {
+            "conditions": { "type": "string" },
+            "fee": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "pet_policy": {
+          "type": "object",
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "fee": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "addons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "price", "price_basis"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "price": { "type": "number", "minimum": 0 },
+          "price_basis": { "type": "string", "enum": ["per_day", "per_rental"] },
+          "per_date_availability": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["date", "units"],
+              "properties": {
+                "date": { "type": "string", "format": "date" },
+                "units": { "type": "integer", "minimum": 0 }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "pricing_context": {
+      "type": "object",
+      "required": ["generated_at", "expires_at"],
+      "properties": {
+        "generated_at": { "type": "string", "format": "date-time" },
+        "expires_at": { "type": "string", "format": "date-time" },
+        "reprice_required_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["dates", "depot", "one_way", "insurance_tier", "addons", "driver_age"]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "quote": {
+      "type": "object",
+      "required": ["id", "state"],
+      "properties": {
+        "id": { "type": "string" },
+        "state": { "type": "string", "enum": ["none", "held", "expired", "confirmed", "cancelled"] },
+        "ttl_seconds": { "type": "integer", "minimum": 0 },
+        "pay_by": { "type": "string", "format": "date-time" },
+        "supported_payment_methods": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+
+    "fulfillment_party": {
+      "type": "object",
+      "required": ["merchant_id", "type"],
+      "properties": {
+        "merchant_id": { "type": "string" },
+        "type": { "type": "string", "enum": ["owned", "marketplace"] }
+      },
+      "additionalProperties": false
+    },
+
+    "terms_urls": {
+      "type": "object",
+      "properties": {
+        "merchant": { "type": "string", "format": "uri" },
+        "platform": { "type": "string", "format": "uri" },
+        "insurance": { "type": "string", "format": "uri" }
+      },
+      "additionalProperties": false
+    },
+
+    "payout_split": {
+      "type": "object",
+      "properties": {
+        "platform_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "host_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": false
+    },
+
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "role": { "type": "string", "enum": ["exterior", "interior", "bathroom", "kitchen", "bed", "floorplan"] }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "review_summary": {
+      "type": "object",
+      "properties": {
+        "average": { "type": "number", "minimum": 0, "maximum": 5 },
+        "count": { "type": "integer", "minimum": 0 },
+        "last_review_at": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+
+    "capabilities": { "type": "array", "items": { "type": "string" } },
+
+    "compliance": {
+      "type": "object",
+      "properties": {
+        "vat_included": { "type": "boolean" },
+        "vat_country": { "type": "string", "minLength": 2, "maxLength": 3 },
+        "invoice_issuer": { "type": "string" },
+        "kyc_required_fields": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

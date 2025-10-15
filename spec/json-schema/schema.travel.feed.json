@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agenticcommerce.dev/schemas/travel/feed.json",
+  "title": "ACP Travel Feed Namespace",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "travel": {
+      "type": "object",
+      "allOf": [
+        { "$ref": "#/$defs/travelRoot" }
+      ],
+      "properties": {
+        "$namespace": { "type": "string", "const": "travel" }
+      }
+    }
+  },
+  "$defs": {
+    "travelRoot": {
+      "type": "object",
+      "properties": {
+        "dates": { "$ref": "common.json#/properties/dates" },
+        "stay_rules": { "$ref": "common.json#/properties/stay_rules" },
+        "availability_calendar": { "$ref": "common.json#/properties/availability_calendar" },
+        "hold_ttl_seconds": { "$ref": "common.json#/properties/hold_ttl_seconds" },
+        "depots": { "$ref": "common.json#/properties/depots" },
+        "one_way_matrix": { "$ref": "common.json#/properties/one_way_matrix" },
+        "eligibility": { "$ref": "common.json#/properties/eligibility" },
+        "insurance_options": { "$ref": "common.json#/properties/insurance_options" },
+        "security_deposit": { "$ref": "common.json#/properties/security_deposit" },
+        "fee_lines": { "$ref": "common.json#/properties/fee_lines" },
+        "tax_lines": { "$ref": "common.json#/properties/tax_lines" },
+        "mileage_policy": { "$ref": "common.json#/properties/mileage_policy" },
+        "policies": { "$ref": "common.json#/properties/policies" },
+        "addons": { "$ref": "common.json#/properties/addons" },
+        "pricing_context": { "$ref": "common.json#/properties/pricing_context" },
+        "quote": { "$ref": "common.json#/properties/quote" },
+        "fulfillment_party": { "$ref": "common.json#/properties/fulfillment_party" },
+        "terms_urls": { "$ref": "common.json#/properties/terms_urls" },
+        "payout_split": { "$ref": "common.json#/properties/payout_split" },
+        "photos": { "$ref": "common.json#/properties/photos" },
+        "review_summary": { "$ref": "common.json#/properties/review_summary" },
+        "capabilities": { "$ref": "common.json#/properties/capabilities" },
+        "compliance": { "$ref": "common.json#/properties/compliance" }
+      },
+      "required": ["dates", "depots"]
+    }
+  }
+}

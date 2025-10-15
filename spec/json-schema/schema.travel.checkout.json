@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agenticcommerce.dev/schemas/travel/checkout.json",
+  "title": "ACP Travel Checkout Attachment",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "context": {
+      "type": "object",
+      "properties": {
+        "travel": { "$ref": "feed.json#/$defs/travelRoot" }
+      },
+      "additionalProperties": true
+    },
+    "webhooks": {
+      "type": "array",
+      "description": "Recommended travel lifecycle hooks",
+      "items": {
+        "type": "string",
+        "enum": [
+          "QUOTE_HELD",
+          "QUOTE_EXPIRED",
+          "BOOKING_CONFIRMED",
+          "BOOKING_CANCELLED"
+        ]
+      }
+    }
+  }
+}
